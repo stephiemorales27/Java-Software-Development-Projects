@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJSD Chatbot</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<!-- Header -->
+<header class="page-header">
+    <h1>AJSD Chatbot</h1>
+</header>
+
+<!-- Main content: left conversation panel and right about panel -->
+<main class="content">
+
+    <!-- Left Panel: conversation -->
+    <section class="panel conversation-panel">
+        <h2>Our conversation</h2>
+
+        <!-- Scrollable message area: only this section scrolls on overflow -->
+        <div id="conversation" class="conversation" data-testid="conversation">
+            <!-- Initial server-side rendering of the session conversation -->
+            <div th:each="message : ${conversation}"
+                 th:classappend="${message.sender == 'chatbot'} ? 'message message-chatbot' : 'message message-user'">
+                <span class="message-sender"
+                      th:text="${message.sender == 'chatbot'} ? 'Chatbot says' : 'You requested'">Chatbot says</span>
+                <p class="message-text" th:text="${message.text}"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right Panel: about -->
+    <aside class="panel about-panel">
+        <h2>About AJSD Chatbot</h2>
+        <p>
+            AJSD Chatbot is a rule-based assistant that can teach you about
+            countries, their capitals, national animals and national flowers.
+        </p>
+        <p>To interact with the chatbot:</p>
+        <ol class="instructions">
+            <li>type 'teach' to begin</li>
+            <li>type 'clear' to reset</li>
+            <li>type 'another country name or put a space after the country name' when
+                'a valid country name is not understood'</li>
+            <li>try using the rest or use the term 'teach' to try from beginning</li>
+        </ol>
+    </aside>
+
+</main>
+
+<!-- Bottom Panel: input and send button -->
+<footer class="input-bar">
+    <label for="userInput" class="visually-hidden">Your message</label>
+    <input type="text" id="userInput" name="message" placeholder="Type your message here"
+           autocomplete="off">
+    <button type="button" id="askButton">Ask Chatbot</button>
+</footer>
+
+<!-- Footer -->
+<footer class="page-footer">
+    By using this chatbot, you indemnify the creators from all legal action.
+    Please remember that AJSD Chatbot can make mistakes.
+</footer>
+
+<script th:src="@{/js/chatbot.js}"></script>
+</body>
+</html>
