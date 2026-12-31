@@ -1,0 +1,26 @@
+# Build output
+target/
+out/
+*.class
+*.jar
+*.war
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+.metals/
+.bloop/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+*.local.properties
+
+# CI/tooling not used in this repository
+.github/workflows/qodana_code_quality.yml
