@@ -13,8 +13,8 @@
 |---|---|
 | `ecommerce` | Product catalog built with Spring Boot, with a product service and repository, user accounts, hashed passwords (`PasswordConfig`) and security rules (`SecurityConfig`). |
 | `Spring-data-Thymeleaf` | QuickCart: product pages rendered on the server with Thymeleaf and Spring MVC. |
-| `Using-Spring-Data-JPA-for-Database-Operations` | Stores users and products in a relational database with Spring Data JPA. Includes registration, login, home and admin pages. |
-| `Implementing-Role-Based-Access-Control` | Gives each user a role so that admin pages are reachable only by administrators, using Spring Security. |
+| `Implementing Role-Based Access Control` | Gives each user a role so that admin pages are reachable only by administrators, using Spring Security. |
+| `TodoRails` | Task manager with user registration and login (Spring Security), tasks stored in MySQL with Spring Data JPA, a dashboard that groups tasks due today by priority, task add/edit/view, and password change. |
  
 ## Generation-AI-Development
 *Problem: improve existing code faster and more safely by using an AI assistant as a reviewer, without handing over the thinking.*
@@ -22,7 +22,7 @@
 | Project | What it solves |
 |---|---|
 | `HealthCareDosage` | Refactors a dosage calculator: validates weight, age and patient type, splits the logic into separate methods, and prepares it to add new patient types. Done with Amazon Q Developer's Explain and Refactor options. |
-| `Loan-Registration` | Reviews and fixes a loan registration module: username and amount validation, duplicate-name detection and user updates. Done with Amazon Q Developer's Explain and Fix options. |
+| `Loan Registration` | Reviews and fixes a loan registration module: username and amount validation, duplicate-name detection and user updates. Done with Amazon Q Developer's Explain and Fix options. |
 | `chatbot_starter` | A rule-based chatbot in Spring Boot: a service, a rule engine, conversation context, a country data set loaded from JSON, and a web chat page. |
  
 ## Application-Development
@@ -32,6 +32,7 @@
 |---|---|
 | `starter.code` | Task manager built with Spring Boot: users and tasks stored with JPA, login with Spring Security, and a global exception handler for clear error responses. |
 | `clean-code-lab-starter-code` | Cleans up a shopping cart manager (`ShoppingCartManager`) by applying clean-code practices: clear names, small methods and readable logic. |
+| `Testing-and-Logging-Spring-Boot` | Three Spring Boot exercises on reliability: controller tests for a calculator API (12 tests), service unit tests (6 tests), and request logging with SLF4J in a greeting service (8 tests). Folders: `ASD_C7_M3L207_Starter_Code`, `ASD_C7_M3L208_Starter_Code`, `ASD_C7_M3L212-Starter_Code`. |
  
 ## Skills demonstrated
  
@@ -42,10 +43,11 @@
 | Security | Spring Security, login, password hashing, role-based access control |
 | AI-assisted development | Amazon Q Developer: Explain, Refactor and Fix |
 | Code quality | Clean code, refactoring, global exception handling |
+| Testing and logging | JUnit tests for controllers and services, SLF4J logging |
  
 ## Technologies
  
-Java · Spring Boot · Spring Security · Spring Data JPA · Thymeleaf · Maven · Amazon Q Developer
+Java · Spring Boot · Spring Security · Spring Data JPA · Thymeleaf · JUnit · SLF4J · Maven · Amazon Q Developer
  
 ## How to run
  
@@ -67,7 +69,7 @@ $env:DB_PASSWORD = "your_password"
  
 ## Security notes
  
-- No real credentials are stored in this repository. [Confirm before publishing: check that every `application.properties` uses `${DB_PASSWORD}` or an empty value. Delete this line if any file still has a password written in.]
+- No real credentials are stored in this repository. [Confirm before publishing: check that every `application.properties` uses `${DB_PASSWORD}` or an empty value. 
 - Passwords are stored hashed, never in plain text.
 - `.gitignore` excludes build output (`target/`), IDE settings and local configuration.
  
